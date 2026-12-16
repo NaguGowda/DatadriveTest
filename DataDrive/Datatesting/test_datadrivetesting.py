@@ -1,0 +1,25 @@
+import re
+
+from patchright.sync_api import expect
+from playwright.sync_api import Page
+
+
+def test_check_items(page:Page):
+    # page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login")
+    page.goto("https://demowebshop.tricentis.com/")
+
+    page.locator("#small-searchterms").fill("Laptop")
+    page.locator(".button-1.search-box-button").click()
+    page.wait_for_timeout(2000)
+
+    #assesrtion
+    checksss = page.locator("h2 a").first.inner_text()
+
+    # 1. Extract the string from the Locator first
+    # h2_text = page.locator("h2").first.inner_text()
+
+    # 2. Assert using standard Python (case-insensitive)
+    assert "laptop" in checksss.lower(), f"Expected 'laptop' in '{checksss}'"
+
+
+
