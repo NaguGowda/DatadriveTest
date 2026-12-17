@@ -12,6 +12,8 @@ def test_naukriallurerepo(page:Page):
 def test_googleallurerepo(page: Page):
     page.goto("https://www.google.com/")
     page.wait_for_timeout(5000)
+    title = page.title()
+    expect(title).to_have_title("Google")
 
 @pytest.mark.smoke
 def test_fbpage(page: Page):
